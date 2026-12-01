@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        try {
+          const storedTheme = localStorage.getItem("ssal-theme");
+          const theme = ["light", "dark", "system"].includes(storedTheme) ? storedTheme : "system";
+          const resolvedTheme = theme === "system"
+            ? matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+            : theme;
+          document.documentElement.classList.add(resolvedTheme);
+          document.documentElement.style.colorScheme = resolvedTheme;
+        } catch {
+          // The React theme provider applies the system preference after mounting.
+        }
+      })();
+    </script>
+    <style>
+      #ssal-release-fallback { padding: 0.75rem 1rem; }
+      #ssal-release-fallback a { display: inline-block; margin-inline-end: 1rem; text-decoration: underline; }
+      #root:has([data-app-footer]) ~ #ssal-release-fallback { display: none; }
+    </style>
+    <title>SSAL.GG</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <footer id="ssal-release-fallback" lang="ko">
+      <a href="mailto:ssalggco@gmail.com">버그 문의</a>
+      <!-- 관리자 도구라 유저에게 보이지 않게 숨긴다. 지우지 않는 까닭: 서버의 ssal-legacy-tools.js가 이 아이디가 없으면
+           화면 오른쪽 아래에 떠 있는 단추를 다시 붙인다(2026-11-09). -->
+      <a id="ssal-extra-tools" href="/legacy-tools/index.html" hidden>검증·자료 관리</a>
+    </footer>
+  </body>
+</html>

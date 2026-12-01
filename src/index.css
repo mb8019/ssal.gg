@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * 글꼴. 넓은 화면은 Pretendard, 휴대폰은 그 기기의 한글 글꼴(아이폰은 Apple SD Gothic Neo, 안드로이드는 기기의 한글 글꼴)을 쓴다.
+ *
+ * Pretendard는 글자 범위마다 92조각으로 나뉘어 있어, 화면에 나온 글자가 든 조각만 그때그때 받는다. 이슈 타임라인 한 화면이
+ * 16조각(426KB)을 받았고, 지금 쓰는 서버(ssalgg.whitekw.com)는 한 번에 여섯 개쯤만 받는 HTTP/1.1이다. 휴대폰 회선에서는
+ * 조각이 다 올 때까지 받은 글자는 Pretendard, 못 받은 글자는 기기 글꼴로 한 문장 안에 섞였다가 하나씩 바뀌었다
+ * ("모바일 폰트 엄청 깨진다", 2026-11-07). 휴대폰에서는 아무 요소도 Pretendard를 쓰지 않으므로 조각을 하나도 받지 않는다.
+ *
+ * 뒤의 이름들은 Pretendard가 권하는 대신 쓸 글꼴 목록이다. 예전에는 sans-serif 하나뿐이라, Pretendard에 없는 글자
+ * (기사 제목의 한자 "李", "美" 같은 것)를 기기가 중국어·일본어 글꼴로 그리기도 했다. 한글 글꼴을 이름으로 앞에 둔다.
+ */
+:root {
+  --system-font: -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    sans-serif;
+  --app-font: "Pretendard Variable", Pretendard, var(--system-font);
+}
+
+@media (max-width: 639px) {
+  :root {
+    --app-font: var(--system-font);
+  }
+}
+
+:root {
+  font-size: 18px;
+  line-height: 145%;
+  color-scheme: light;
+  color: var(--foreground);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+
+  --background: oklch(0.972 0.006 262);
+  --foreground: oklch(0.2 0.02 265);
+  --card: white;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.53 0.2 262);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.95 0.018 262);
+  --secondary-foreground: oklch(0.32 0.09 262);
+  --muted: oklch(0.955 0.008 262);
+  --muted-foreground: oklch(0.48 0.02 262);
+  --accent: oklch(0.945 0.025 262);
+  --accent-foreground: oklch(0.32 0.12 262);
+
+  /* 빨강·초록·주황은 배지 글자로도 쓴다. 옅은 배지 바탕 위 작은 글자가 4.5:1을 넘도록 조금 어둡게 둔다
+     (주황 4.8, 빨강 4.9, 초록 4.6. 예전 주황 0.58은 4.0이라 흰 화면에서 흐렸다). */
+  --destructive: oklch(0.55 0.23 27.325);
+
+  /* 상태 색. 정상·확정은 초록, 확인이 필요한 것은 주황. */
+  --success: oklch(0.52 0.14 155);
+
+  --warning: oklch(0.54 0.14 58);
+
+  --border: oklch(0.9 0.012 262);
+  --input: oklch(0.88 0.012 262);
+  --ring: oklch(0.6 0.17 262);
+
+  --chart-1: oklch(0.87 0 0);
+
+  --chart-2: oklch(0.556 0 0);
+
+  --chart-3: oklch(0.439 0 0);
+
+  --chart-4: oklch(0.371 0 0);
+
+  --chart-5: oklch(0.269 0 0);
+
+  --radius: 0.625rem;
+  --sidebar: oklch(0.99 0.004 262);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.94 0.035 262);
+  --sidebar-accent-foreground: oklch(0.3 0.12 262);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@theme inline {
+  --font-heading: var(--app-font);
+  --font-sans: var(--app-font);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.165 0.014 262);
+  --foreground: oklch(0.965 0.005 262);
+  --card: oklch(0.225 0.018 262);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.245 0.02 262);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.72 0.14 255);
+  --primary-foreground: oklch(0.18 0.03 262);
+  --secondary: oklch(0.3 0.035 262);
+  --secondary-foreground: oklch(0.93 0.02 262);
+  --muted: oklch(0.285 0.02 262);
+  --muted-foreground: oklch(0.76 0.018 262);
+  --accent: oklch(0.32 0.05 262);
+  --accent-foreground: oklch(0.96 0.01 262);
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.78 0.15 155);
+  --warning: oklch(0.82 0.14 75);
+  --border: oklch(1 0 0 / 13%);
+  --input: oklch(1 0 0 / 17%);
+  --ring: oklch(0.65 0.14 255);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.195 0.016 262);
+  --sidebar-accent: oklch(0.3 0.06 262);
+  --sidebar-accent-foreground: oklch(0.97 0.01 262);
+  --sidebar-border: oklch(1 0 0 / 11%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;}
+  body {
+    @apply bg-background text-foreground;}
+  html {
+    @apply font-sans;
+    /*
+     * 한글은 띄어쓰기에서만 줄을 바꾼다. 기본값은 음절 사이 아무 데서나 바꿔, 좁은 화면에서 "이슈"가 "이 / 슈"로
+     * 갈라졌다(2026-11-07). 칸보다 긴 낱말은 그래도 넘치지 않게 끊는다(overflow-wrap).
+     */
+    word-break: keep-all;
+    overflow-wrap: break-word;}
+  /* 일본어는 띄어 쓰지 않아 낱말 단위로 붙들면 줄을 바꿀 곳이 없다. 글자 사이에서 바꾸는 원래대로 둔다. */
+  html:lang(ja) {
+    word-break: normal;}}
+
+
+@utility page-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
